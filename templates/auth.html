@@ -1,0 +1,105 @@
+
+<!doctype html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>MDB Studio</title>
+</head>
+
+<body class="auth">
+    <main class="panel authbox">
+        <div class="eyebrow">ACADEMIC WORKSPACE</div>
+        <h1>MDB Filter Studio</h1>
+
+        <p>{{ 'Create an account' if register else 'Sign in to your workspace' }}</p>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="post">
+            <input type="hidden" name="csrf" value="{{ csrf() }}">
+
+            {% if register %}
+            <label>
+                Full name
+                <input name="name" required>
+            </label>
+            {% endif %}
+
+            <label>
+                Email
+                <input type="email" name="email" required>
+            </label>
+
+            <label>
+                Password
+                <div class="password-wrap">
+                    <input id="password" type="password" name="password"
+                        autocomplete="{% if register %}new-password{% else %}current-password{% endif %}"
+                        required
+                        {% if register %}minlength="8"{% endif %}>
+
+                    <button class="password-toggle" type="button"
+                        id="togglePassword" aria-label="Show password"
+                        aria-pressed="false">
+                        <svg id="eyeIcon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </button>
+                </div>
+            </label>
+
+            {% if register %}
+            <label>
+                Register As
+                <select name="role" id="role" required>
+                    <option value="student" selected>Student</option>
+                    <option value="instructor">Instructor</option>
+                </select>
+            </label>
+
+            <p class="auth-hint">
+                Select whether you want to create a student or instructor account.
+            </p>
+            {% endif %}
+
+            <button>{{ 'Register' if register else 'Login' }}</button>
+        </form>
+
+        <p>
+            <a href="{{ '/login' if register else '/register' }}">
+                {{ 'Back to login' if register else 'Create an account' }}
+            </a>
+        </p>
+    </main>
+
+    <script>
+        const password = document.getElementById('password');
+        const toggle = document.getElementById('togglePassword');
+
+        if (password && toggle) {
+            toggle.addEventListener('click', () => {
+                const visible = password.type === 'password';
+
+                password.type = visible ? 'text' : 'password';
+
+                toggle.setAttribute(
+                    'aria-label',
+                    visible ? 'Hide password' : 'Show password'
+                );
+
+                toggle.setAttribute('aria-pressed', String(visible));
+
+                toggle.innerHTML = visible
+                    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/></svg>'
+                    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+            });
+        }
+    </script>
+</body>
+
+</html>

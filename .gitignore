@@ -1,0 +1,15 @@
+
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+.env
+.session-key
+
+mdb.sqlite3
+*.db
+
+.vscode/
+.idea/

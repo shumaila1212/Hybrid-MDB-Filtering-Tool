@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="csrf" content="{{ csrf() }}">
+    <title>MDB Studio</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+
+<body data-role="{{ u.role }}">
+    <aside>
+        <div class="brand">◈ MDB Studio</div>
+        <p class="muted">Academic workspace</p>
+        <nav id="nav"></nav>
+        <div class="profile">{{ u.name }} · {{ u.role }}<form method="post" action="/logout"><input type="hidden"
+                    name="csrf" value="{{ csrf() }}"><button class="secondary">Logout</button></form>
+        </div>
+    </aside>
+    <main>
+        <header>
+            <div class="eyebrow">HYBRID FILTERING SYSTEM</div>
+            <h1 id="heading">Workspace</h1>
+        </header>
+        <div id="notice" role="status"></div>
+        <section id="content"></section>
+    </main>
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
